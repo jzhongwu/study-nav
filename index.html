@@ -350,7 +350,7 @@
 const courses = [
   { id: 1, name: '七年级语文 - 古诗词精讲', cat: 'chinese', icon: '📖', tags: ['古诗词', '必背'], 
     notes: [
-      { type: 'poem', title: '观沧海', author: '曹操', dynasty: '东汉',
+      { type: 'poem', title: '观沧海', author: '曹操', dynasty: '东汉', audio: '东临碣石以观沧海，水何澹澹山岛竦峙，树木丛生百草丰茂，秋风萧瑟洪波涌起，日月之行若出其中星汉灿烂若出其里',
         verses: ['东临碣石，以观沧海。', '水何澹澹，山岛竦峙。', '树木丛生，百草丰茂。', '秋风萧瑟，洪波涌起。', '日月之行，若出其中；', '星汉灿烂，若出其里。'],
         trans: '东行登上碣石山，观望大海。大海波涛汹涌，山岛高耸排列。树木郁郁葱葱，百草繁茂。秋风吹来，波浪滔天。日月的运行，好像从大海中升起；银河星光灿烂，好像从大海中涌现。',
         tip: '【考点】理解性默写常考"树木丛生，百草丰茂""日月之行，若出其中"'
@@ -444,6 +444,28 @@ const courses = [
 
 let userData = { level: 1, xp: 0, xpToNext: 100, streak: 0, totalTime: 0, points: 0, completed: 0 };
 
+
+// 音频播放函数
+function speakText(text, lang='zh-CN') {
+  if ('speechSynthesis' in window) {
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang;
+    utter.rate = lang === 'en-US' ? 0.9 : 0.8;
+    synth.speak(utter);
+  }
+}
+
+// 朗读单词列表
+function speakAllWords() {
+  const words = document.querySelectorAll('.vocab-word');
+  let text = '';
+  words.forEach(w => text += w.textContent + ', ');
+  speakText(text, 'en-US');
+}
+
+
 function loadData() {
   const saved = localStorage.getItem('studyData3');
   if (saved) userData = JSON.parse(saved);
@@ -507,7 +529,8 @@ function openCourse(id) {
     if (note.type === 'poem') {
       html += `<div class="note-section">
         <h3>📜 ${note.title} · ${note.author}（${note.dynasty}）</h3>
-        <div class="poem-card">
+        <div class="poem-card" data-title="" data-author="" data-verses="">
+          <button onclick="speakText(this.parentElement.getAttribute('data-audio'))" style="background:#667eea;border:none;padding:8px 15px;border-radius:20px;color:white;cursor:pointer;margin-bottom:10px;font-size:12px;">🔊 朗读</button>
           <div class="poem-title">【原文】</div>
           ${note.verses.map(v => `<div class="poem-verse">${v}</div>`).join('')}
           <div class="poem-trans"><strong>翻译：</strong>${note.trans}</div>
@@ -524,7 +547,7 @@ function openCourse(id) {
       </div>`;
     } else if (note.type === 'vocab') {
       html += `<div class="note-section">
-        <h3>📝 核心词汇</h3>
+        <h3>📝 核心词汇 <button onclick="speakAllWords()" style="background:#667eea;border:none;padding:5px 12px;border-radius:15px;color:white;cursor:pointer;font-size:12px;margin-left:10px;">🔊 朗读</button></h3>
         <div class="vocab-list">
           ${note.words.map(w => `<div class="vocab-item"><span class="vocab-word">${w.w}</span><span class="vocab-meaning">${w.m}</span></div>`).join('')}
         </div>
