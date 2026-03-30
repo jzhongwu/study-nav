@@ -23,50 +23,6 @@
     
     .container { max-width: 1100px; margin: 0 auto; padding: 20px; padding-bottom: 80px; }
     
-    /* 搜索栏 */
-    .search-bar {
-      background: rgba(255,255,255,0.1);
-      border-radius: 50px;
-      padding: 5px;
-      display: flex;
-      margin-bottom: 25px;
-    }
-    .search-bar input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      padding: 12px 20px;
-      color: #fff;
-      font-size: 15px;
-      outline: none;
-    }
-    .search-bar input::placeholder { color: rgba(255,255,255,0.5); }
-    .search-bar button {
-      background: #667eea;
-      border: none;
-      padding: 12px 25px;
-      border-radius: 50px;
-      color: white;
-      cursor: pointer;
-    }
-    
-    /* 统计数据 */
-    .dashboard {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .stat-card {
-      background: rgba(255,255,255,0.1);
-      border-radius: 15px;
-      padding: 15px 10px;
-      text-align: center;
-    }
-    .stat-num { font-size: 24px; font-weight: 700; color: #ffd700; }
-    .stat-label { font-size: 11px; opacity: 0.8; }
-    
-    /* 等级 */
     .level-section {
       background: linear-gradient(135deg, #667eea, #764ba2);
       border-radius: 20px;
@@ -91,7 +47,21 @@
     .xp-track { height: 10px; background: rgba(0,0,0,0.3); border-radius: 5px; overflow: hidden; }
     .xp-fill { height: 100%; background: linear-gradient(90deg, #ffd700, #ff8c00); border-radius: 5px; }
     
-    /* 今日任务 */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 15px 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 24px; font-weight: 700; color: #ffd700; }
+    .stat-label { font-size: 11px; opacity: 0.8; }
+    
     .tasks-section {
       background: rgba(255,255,255,0.05);
       border-radius: 20px;
@@ -124,7 +94,6 @@
     .task-name { font-size: 14px; }
     .task-reward { font-size: 12px; color: #ffd700; }
     
-    /* 课程分类标签 */
     .category-tabs {
       display: flex;
       gap: 10px;
@@ -142,8 +111,7 @@
     }
     .cat-tab.active { background: #667eea; }
     
-    /* 课程网格 */
-    .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 15px; }
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; }
     
     .course-card {
       background: rgba(255,255,255,0.08);
@@ -154,16 +122,16 @@
     }
     .course-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(102,126,234,0.3); }
     .course-thumb {
-      height: 140px;
+      height: 120px;
       background: linear-gradient(135deg, #667eea, #764ba2);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 50px;
+      font-size: 45px;
     }
     .course-info { padding: 15px; }
-    .course-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
-    .course-meta { display: flex; gap: 15px; font-size: 12px; color: #aaa; margin-bottom: 10px; }
+    .course-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .course-meta { font-size: 12px; color: #aaa; margin-bottom: 10px; }
     .course-tags { display: flex; gap: 6px; flex-wrap: wrap; }
     .course-tag {
       padding: 4px 10px;
@@ -171,12 +139,7 @@
       border-radius: 12px;
       font-size: 11px;
     }
-    .course-progress { margin-top: 12px; }
-    .progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
-    .progress-fill { height: 100%; background: #667eea; border-radius: 3px; }
-    .progress-text { font-size: 11px; color: #aaa; margin-top: 5px; }
     
-    /* 底部导航 */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -193,48 +156,130 @@
     .nav-item.active { color: #667eea; }
     .nav-icon { font-size: 22px; margin-bottom: 3px; }
     
-    /* 弹窗 */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
-    .modal.show { display: flex; }
-    .modal-content { background: #1a1a2e; border-radius: 20px; padding: 25px; max-width: 500px; width: 100%; max-height: 85vh; overflow-y: auto; }
-    .modal-title { font-size: 20px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-    .modal-close { float: right; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
-    
-    .resource-list { margin-top: 15px; }
-    .resource-item {
-      display: flex;
-      align-items: center;
-      padding: 12px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      text-decoration: none;
-      color: #fff;
-      transition: all 0.3s;
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 1000; }
+    .modal.show { display: block; }
+    .modal-content {
+      background: #1a1a2e;
+      max-width: 800px;
+      margin: 20px auto;
+      border-radius: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
-    .resource-item:hover { background: rgba(102,126,234,0.3); }
-    .resource-icon { font-size: 24px; margin-right: 12px; }
-    .resource-info { flex: 1; }
-    .resource-name { font-size: 14px; font-weight: 500; }
-    .resource-desc { font-size: 12px; color: #aaa; }
+    .modal-header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-title { font-size: 20px; font-weight: 600; }
+    .modal-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer;
+    }
+    .modal-body { padding: 25px; }
     
-    .start-btn {
+    .note-section { margin-bottom: 25px; }
+    .note-section h3 {
+      color: #667eea;
+      font-size: 16px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .note-content { line-height: 1.8; color: #ddd; font-size: 14px; }
+    
+    .poem-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+    .poem-title { color: #ffd700; font-size: 16px; margin-bottom: 10px; }
+    .poem-verse { margin: 8px 0; color: #ccc; }
+    .poem-trans { color: #888; font-size: 13px; margin-top: 10px; font-style: italic; }
+    
+    .formula-card {
+      background: rgba(102,126,234,0.1);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-left: 4px solid #667eea;
+    }
+    .formula-title { color: #667eea; margin-bottom: 10px; }
+    .formula { font-size: 18px; font-family: 'Consolas', monospace; color: #fff; }
+    .formula-desc { color: #aaa; font-size: 13px; margin-top: 8px; }
+    
+    .grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+    }
+    .grammar-table th, .grammar-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .grammar-table th { color: #667eea; font-size: 13px; }
+    .grammar-table td { font-size: 14px; color: #ccc; }
+    
+    .vocab-list { display: grid; gap: 10px; }
+    .vocab-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 15px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+    }
+    .vocab-word { color: #ffd700; font-weight: 600; }
+    .vocab-meaning { color: #ccc; }
+    
+    .practice-section {
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .practice-title { font-size: 15px; margin-bottom: 15px; color: #667eea; }
+    .practice-q { margin-bottom: 15px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 10px; }
+    .practice-a { 
+      display: none; 
+      margin-top: 10px; 
+      padding: 10px; 
+      background: rgba(102,200,100,0.2); 
+      border-radius: 8px;
+      color: #7d7;
+    }
+    .practice-q:hover .practice-a { display: block; }
+    .show-answer { 
+      font-size: 12px; color: #667eea; cursor: pointer; margin-top: 5px; 
+    }
+    
+    .finish-btn {
       display: block;
       width: 100%;
-      padding: 15px;
+      padding: 18px;
       background: linear-gradient(135deg, #667eea, #764ba2);
       border: none;
       border-radius: 15px;
       color: white;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 20px;
+      margin-top: 25px;
     }
     
     @media (max-width: 600px) {
       .dashboard { grid-template-columns: repeat(2, 1fr); }
       .courses-grid { grid-template-columns: 1fr; }
+      .modal-content { margin: 10px; }
     }
   </style>
 </head>
@@ -242,18 +287,11 @@
 
 <div class="header">
   <h1>🚀 少年学习星球</h1>
-  <div class="subtitle">南通 · 初中自学平台</div>
+  <div class="subtitle">南通 · 初中自学平台 · 纯笔记学习</div>
 </div>
 
 <div class="container">
 
-  <!-- 搜索 -->
-  <div class="search-bar">
-    <input type="text" placeholder="搜索课程、知识点...">
-    <button>搜索</button>
-  </div>
-
-  <!-- 等级 -->
   <div class="level-section">
     <div class="level-badge" id="levelBadge">Lv.1</div>
     <div class="xp-bar">
@@ -262,24 +300,21 @@
     </div>
   </div>
 
-  <!-- 统计 -->
   <div class="dashboard">
     <div class="stat-card"><div class="stat-num" id="streakDays">0</div><div class="stat-label">连续天数</div></div>
     <div class="stat-card"><div class="stat-num" id="totalTime">0</div><div class="stat-label">学习小时</div></div>
     <div class="stat-card"><div class="stat-num" id="totalPoints">0</div><div class="stat-label">积分</div></div>
-    <div class="stat-card"><div class="stat-num" id="coursesLearned">0</div><div class="stat-label">已完成课程</div></div>
+    <div class="stat-card"><div class="stat-num" id="coursesLearned">0</div><div class="stat-label">已完成</div></div>
   </div>
 
-  <!-- 今日任务 -->
   <div class="tasks-section">
-    <div class="section-title">📋 今日任务</div>
-    <div class="task-item" onclick="toggleTask(this)"><div class="task-check"></div><div class="task-info"><div class="task-name">学习一节语文课</div><div class="task-reward">+20 XP</div></div></div>
-    <div class="task-item" onclick="toggleTask(this)"><div class="task-check"></div><div class="task-info"><div class="task-name">完成数学练习 5 题</div><div class="task-reward">+15 XP</div></div></div>
-    <div class="task-item" onclick="toggleTask(this)"><div class="task-check"></div><div class="task-info"><div class="task-name">英语单词 10 个</div><div class="task-reward">+10 XP</div></div></div>
-    <div class="task-item" onclick="toggleTask(this)"><div class="task-check"></div><div class="task-info"><div class="task-name">观看一节物理课</div><div class="task-reward">+25 XP</div></div></div>
+    <div class="section-title">📋 今日任务（读完笔记即完成）</div>
+    <div class="task-item" onclick="toggleTask(this)"><div class="task-check"></div><div class="task-info"><div class="task-name">阅读语文古诗词笔记</div><div class="task-reward">+20 XP</div></div></div>
+    <div class="task-item" onclick="toggleTask(this)"><div class="task-check"></div><div class="task-info"><div class="task-name">阅读数学公式笔记</div><div class="task-reward">+15 XP</div></div></div>
+    <div class="task-item" onclick="toggleTask(this)"><div class="task-check"></div><div class="task-info"><div class="task-name">阅读英语词汇笔记</div><div class="task-reward">+15 XP</div></div></div>
+    <div class="task-item" onclick="toggleTask(this)"><div class="task-check"></div><div class="task-info"><div class="task-name">完成课后练习</div><div class="task-reward">+20 XP</div></div></div>
   </div>
 
-  <!-- 分类 -->
   <div class="category-tabs">
     <div class="cat-tab active" onclick="filterCat('all', this)">全部</div>
     <div class="cat-tab" onclick="filterCat('chinese', this)">语文</div>
@@ -287,148 +322,134 @@
     <div class="cat-tab" onclick="filterCat('english', this)">英语</div>
     <div class="cat-tab" onclick="filterCat('physics', this)">物理</div>
     <div class="cat-tab" onclick="filterCat('history', this)">历史</div>
-    <div class="cat-tab" onclick="filterCat('geography', this)">地理</div>
-    <div class="cat-tab" onclick="filterCat('biology', this)">生物</div>
   </div>
 
-  <!-- 课程列表 -->
   <div class="courses-grid" id="coursesGrid"></div>
 
 </div>
 
-<!-- 底部导航 -->
 <div class="bottom-nav">
   <div class="nav-item active"><div class="nav-icon">📚</div><div>课程</div></div>
   <div class="nav-item"><div class="nav-icon">📝</div><div>错题本</div></div>
-  <div class="nav-item"><div class="nav-icon">🎯</div><div>每日题</div></div>
+  <div class="nav-item"><div class="nav-icon">🎯</div><div>练习</div></div>
   <div class="nav-item"><div class="nav-icon">👤</div><div>我的</div></div>
 </div>
 
-<!-- 弹窗 -->
+<!-- 课程弹窗 -->
 <div class="modal" id="courseModal">
   <div class="modal-content">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-title" id="modalTitle">课程详情</div>
-    <div id="modalBody"></div>
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">课程笔记</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
   </div>
 </div>
 
 <script>
-// 课程数据
 const courses = [
-  // 语文 - 七年级
-  { id: 1, name: '七年级语文上册 - 古诗词精讲', cat: 'chinese', icon: '📖', duration: '45分钟', lessons: '12节课', tags: ['古诗词', '必背'], progress: 0, 
-    desc: '部编版七年级语文上册古诗词详细讲解，包含理解性默写、诗意分析、考点突破。',
-    chapters: ['观沧海', '闻王昌龄左迁龙标', '次北固山下', '天净沙·秋思', '咏雪', '陈太丘与友期'],
-    resources: [
-      { name: 'B站课堂 - 古诗词精讲', url: 'https://www.bilibili.com/video/BV1xJ411p7RV', desc: '配套视频课程' },
-      { name: '古诗词大全', url: 'https://www.gushiwen.cn', desc: '古诗文网' },
-      { name: '初中语文知识总结', url: 'https://www.bilibili.com/video/BV1Wx411c7mD', desc: '知识点梳理' }
+  { id: 1, name: '七年级语文 - 古诗词精讲', cat: 'chinese', icon: '📖', tags: ['古诗词', '必背'], 
+    notes: [
+      { type: 'poem', title: '观沧海', author: '曹操', dynasty: '东汉',
+        verses: ['东临碣石，以观沧海。', '水何澹澹，山岛竦峙。', '树木丛生，百草丰茂。', '秋风萧瑟，洪波涌起。', '日月之行，若出其中；', '星汉灿烂，若出其里。'],
+        trans: '东行登上碣石山，观望大海。大海波涛汹涌，山岛高耸排列。树木郁郁葱葱，百草繁茂。秋风吹来，波浪滔天。日月的运行，好像从大海中升起；银河星光灿烂，好像从大海中涌现。',
+        tip: '【考点】理解性默写常考"树木丛生，百草丰茂""日月之行，若出其中"'
+      },
+      { type: 'poem', title: '次北固山下', author: '王湾', dynasty: '唐',
+        verses: ['客路青山外，行舟绿水前。', '潮平两岸阔，风正一帆悬。', '海日生残夜，江春入旧年。', '乡书何处达？归雁洛阳边。'],
+        trans: '我要走的路还在北山之外，乘船在绿水前行驶。潮水涨满，两岸之间水面宽阔；风向顺吹，帆高悬。残夜未尽，太阳已从海上升起；旧年未完，江南已感到春意。家信何时送达？希望北归的大雁带至洛阳。',
+        tip: '【考点】"海日生残夜，江春入旧年"是千古名句'
+      },
+      { type: 'poem', title: '天净沙·秋思', author: '马致远', dynasty: '元',
+        verses: ['枯藤老树昏鸦，', '小桥流水人家，', '古道西风瘦马。', '夕阳西下，', '断肠人在天涯。'],
+        trans: '枯萎的藤蔓，缠绕着老树，傍晚归巢的乌鸦。小桥下流水潺潺，岸边有几户人家。古老的道路上，凛冽的西风中，骑着消瘦的马。夕阳西下，漂泊的游子还远在天涯。',
+        tip: '【考点】被称为"秋思之祖"，理解羁旅之愁'
+      }
+    ],
+    practice: [
+      { q: '《观沧海》中表现作者博大胸怀的诗句是？', a: '日月之行，若出其中；星汉灿烂，若出其里。' },
+      { q: '《次北固山下》描写长江潮平岸阔的诗句是？', a: '潮平两岸阔，风正一帆悬。' },
+      { q: '《天净沙·秋思》点明主旨的句子是？', a: '夕阳西下，断肠人在天涯。' }
     ]
   },
-  { id: 2, name: '七年级语文 - 文言文入门', cat: 'chinese', icon: '📖', duration: '60分钟', lessons: '15节课', tags: ['文言文', '翻译'], progress: 0,
-    desc: '初中文言文基础，助词、虚词、实词讲解，翻译技巧。',
-    chapters: ['论语十二章', '穿井得一人', '杞人忧天', '狼', '孙权劝学'],
-    resources: [
-      { name: 'B站 - 文言文精讲', url: 'https://www.bilibili.com/video/BV1Vx411q7cJ', desc: '详细讲解' },
-      { name: '文言文翻译器', url: 'https://fanyi.baidu.com', desc: '辅助翻译' }
+  { id: 2, name: '七年级数学 - 有理数与运算', cat: 'math', icon: '🔢', tags: ['有理数', '运算'],
+    notes: [
+      { type: 'formula', title: '有理数分类', content: '有理数 → 整数（正整数、0、负整数）→ 分数（正分数、负分数）', desc: '整数和分数统称为有理数' },
+      { type: 'formula', title: '数轴三要素', content: '① 方向 ② 原点 ③ 单位长度', desc: '所有有理数都可以用数轴上的点表示' },
+      { type: 'formula', title: '相反数', content: 'a的相反数是-a，a + (-a) = 0', desc: '只有符号不同的两个数叫做互为相反数' },
+      { type: 'formula', title: '绝对值', content: '|a| = a (a≥0)，|a| = -a (a<0)', desc: '绝对值表示距离，总是正数或0' },
+      { type: 'formula', title: '有理数加法法则', content: '同号：取相同符号，绝对值相加\n异号：取绝对值大的符号，用大减小\n0加任何数等于它本身', desc: '计算步骤：①判断类型 ②确定符号 ③计算绝对值' },
+      { type: 'formula', title: '有理数乘法法则', content: '同号得正，异号得负，绝对值相乘\n任何数乘0得0', desc: '多个数相乘，负因数个数为偶数时结果为正' }
+    ],
+    practice: [
+      { q: '-3的相反数是？', a: '3' },
+      { q: '|-5| = ?', a: '5' },
+      { q: '(-2) + (-3) = ?', a: '-5' },
+      { q: '(-2) × (-3) = ?', a: '6' }
     ]
   },
-  // 数学 - 七年级
-  { id: 3, name: '七年级数学 - 有理数与数轴', cat: 'math', icon: '🔢', duration: '50分钟', lessons: '8节课', tags: ['有理数', '数轴', '基础'], progress: 0,
-    desc: '有理数的概念、数轴、相反数、绝对值等核心知识点。',
-    chapters: ['正数和负数', '有理数', '数轴', '相反数', '绝对值'],
-    resources: [
-      { name: 'B站 - 七年级数学全套', url: 'https://www.bilibili.com/video/BV1Hx411j7Th', desc: '系统课程' },
-      { name: '洋葱学园', url: 'https://www.yangcong345.com', desc: '趣味数学' },
-      { name: '数学培优网', url: 'https://www.mathcn.com', desc: '练习题库' }
+  { id: 3, name: '七年级英语 - 核心词汇', cat: 'english', icon: '🔤', tags: ['词汇', '1600词'],
+    notes: [
+      { type: 'vocab', words: [
+        { w: 'good', m: '好的（adj）' },
+        { w: 'friend', m: '朋友（n）' },
+        { w: 'school', m: '学校（n）' },
+        { w: 'student', m: '学生（n）' },
+        { w: 'teacher', m: '老师（n）' },
+        { w: 'help', m: '帮助（v/n）' },
+        { w: 'time', m: '时间；次数（n）' },
+        { w: 'year', m: '年（n）' },
+        { w: 'thing', m: '事情（n）' },
+        { w: 'look', m: '看；看起来（v）' }
+      ]},
+      { type: 'grammar', title: 'Be动词用法', 
+        content: '<table class="grammar-table"><tr><th>主语</th><th>Be动词</th><th>例句</th></tr><tr><td>I</td><td>am</td><td>I am a student.</td></tr><tr><td>You/We/They</td><td>are</td><td>You are happy.</td></tr><tr><td>He/She/It</td><td>is</td><td>She is my friend.</td></tr></table>'
+      },
+      { type: 'grammar', title: '人称代词', 
+        content: '<table class="grammar-table"><tr><th>主格</th><th>宾格</th><th>物主代词</th></tr><tr><td>I</td><td>me</td><td>my</td></tr><tr><td>you</td><td>you</td><td>your</td></tr><tr><td>he</td><td>him</td><td>his</td></tr><tr><td>she</td><td>her</td><td>her</td></tr><tr><td>it</td><td>it</td><td>its</td></tr></table>'
+      }
+    ],
+    practice: [
+      { q: 'I ___ a student. (am/is/are)', a: 'am' },
+      { q: 'She is ___ mother. (he/she/her)', a: 'her' },
+      { q: 'This is ___ book. (a/an/the)', a: 'his' }
     ]
   },
-  { id: 4, name: '七年级数学 - 一元一次方程', cat: 'math', icon: '🔢', duration: '55分钟', lessons: '10节课', tags: ['方程', '求解'], progress: 0,
-    desc: '一元一次方程的解法及应用题解题技巧。',
-    chapters: ['从算式到方程', '解一元一次方程', '实际问题与一元一次方程'],
-    resources: [
-      { name: 'B站 - 方程精讲', url: 'https://www.bilibili.com/video/BV1Vx411u7XE', desc: '视频课程' }
+  { id: 4, name: '八年级物理 - 机械运动', cat: 'physics', icon: '⚡', tags: ['运动', '速度'],
+    notes: [
+      { type: 'formula', title: '长度的单位换算', content: '1km = 1000m\n1m = 10dm = 100cm = 1000mm\n1mm = 1000μm = 10⁶nm', desc: '相邻单位进率都是10' },
+      { type: 'formula', title: '时间的测量', content: '1h = 60min = 3600s', desc: '停表读数：先看分针，再看秒针' },
+      { type: 'formula', title: '速度公式', content: 'v = s / t\n速度 = 路程 / 时间', desc: '单位：m/s 或 km/h\n1m/s = 3.6km/h' },
+      { type: 'formula', title: '匀速直线运动', content: '快慢不变、路线直线的运动', desc: '特点：任何相等时间内通过的路程相等' }
+    ],
+    practice: [
+      { q: '一个物体做匀速直线运动，10s内通过路程50m，速度是多少？', a: 'v = s/t = 50m/10s = 5m/s' },
+      { q: '声音在空气中速度340m/s，若闪电后5s听到雷声，雷声距离多远？', a: 's = vt = 340×5 = 1700m' }
     ]
   },
-  // 英语 - 七年级
-  { id: 5, name: '七年级英语 - 词汇速记', cat: 'english', icon: '🔤', duration: '30分钟', lessons: '20节课', tags: ['词汇', '背诵'], progress: 0,
-    desc: '1600词速记方法，词根词缀联想记忆。',
-    chapters: ['Unit 1-12 核心词汇'],
-    resources: [
-      { name: '百词斩', url: 'https://www.baicizhan.com', desc: '背单词 App' },
-      { name: '扇贝单词', url: 'https://www.shanbay.com', desc: '每日打卡' },
-      { name: 'B站 - 英语词根', url: 'https://www.bilibili.com/video/BV1Kx411s7U4', desc: '词根记忆' }
-    ]
-  },
-  { id: 6, name: '七年级英语 - 语法入门', cat: 'english', icon: '🔤', duration: '45分钟', lessons: '10节课', tags: ['语法', '时态'], progress: 0,
-    desc: 'be动词、人称代词、物主代词、指示代词讲解。',
-    chapters: ['be动词用法', '人称代词', '物主代词', '指示代词', 'There be句型'],
-    resources: [
-      { name: 'B站 - 初中英语语法', url: 'https://www.bilibili.com/video/BV1Kx411s7U4', desc: '语法精讲' },
-      { name: 'VOA听力', url: 'https://www.51voa.com', desc: '听力练习' }
-    ]
-  },
-  // 物理 - 八年级
-  { id: 7, name: '八年级物理 - 机械运动', cat: 'physics', icon: '⚡', duration: '50分钟', lessons: '8节课', tags: ['运动', '速度'], progress: 0,
-    desc: '长度和时间测量、运动的描述、速度计算。',
-    chapters: ['长度和时间的测量', '运动的描述', '运动的快慢', '测量平均速度'],
-    resources: [
-      { name: 'B站 - 物理入门', url: 'https://www.bilibili.com/video/BV1Vx411u7fE', desc: '物理全套' },
-      { name: '物理大师', url: 'https://www.bilibili.com/video/BV1Gx411q7cJ', desc: '趣味物理' }
-    ]
-  },
-  { id: 8, name: '八年级物理 - 声现象', cat: 'physics', icon: '⚡', duration: '40分钟', lessons: '6节课', tags: ['声音', '传播'], progress: 0,
-    desc: '声音的产生与传播、特性、速度计算。',
-    chapters: ['声音的产生', '声音的传播', '声音的特性', '声的利用', '噪声'],
-    resources: [
-      { name: 'B站 - 声现象精讲', url: 'https://www.bilibili.com/video/BV1Vx411u7fE', desc: '视频课程' }
-    ]
-  },
-  // 历史
-  { id: 9, name: '七年级历史 - 中国古代史', cat: 'history', icon: '🏛️', duration: '60分钟', lessons: '20节课', tags: ['古代', '朝代'], progress: 0,
-    desc: '从夏商周到秦汉，三国两晋南北朝。',
-    chapters: ['夏商周的传说', '商鞅变法', '秦统一', '汉武帝', '三国鼎立'],
-    resources: [
-      { name: 'B站 - 历史全套', url: 'https://www.bilibili.com/video/BV1Gx411q7cJ', desc: '历史课程' },
-      { name: '历史学习网', url: 'https://www.xwhistory.com', desc: '资料下载' }
-    ]
-  },
-  // 地理
-  { id: 10, name: '七年级地理 - 地球与地图', cat: 'geography', icon: '🌍', duration: '45分钟', lessons: '10节课', tags: ['地球', '地图'], progress: 0,
-    desc: '地球的形状、经纬线、等高线地形图。',
-    chapters: ['地球的形状', '经纬线', '地图', '等高线地形图'],
-    resources: [
-      { name: 'B站 - 地理精讲', url: 'https://www.bilibili.com/video/BV1Gx411q7cJ', desc: '地理课程' },
-      { name: '中国地图出版社', url: 'https://www.diyili.com', desc: '地图资源' }
-    ]
-  },
-  // 生物
-  { id: 11, name: '七年级生物 - 细胞是生命体', cat: 'biology', icon: '🧬', duration: '40分钟', lessons: '8节课', tags: ['细胞', '显微镜'], progress: 0,
-    desc: '细胞的结构、显微镜的使用、植物动物细胞。',
-    chapters: ['显微镜的结构', '植物细胞', '动物细胞', '细胞的生活'],
-    resources: [
-      { name: 'B站 - 生物全套', url: 'https://www.bilibili.com/video/BV1Gx411q7cJ', desc: '生物课程' },
-      { name: '实验操作视频', url: 'https://www.bilibili.com/video/BV1Vx411u7fE', desc: '实验演示' }
+  { id: 5, name: '七年级历史 - 中国古代史', cat: 'history', icon: '🏛️', tags: ['古代', '朝代'],
+    notes: [
+      { type: 'note', title: '朝代顺序', content: '夏 → 商 → 西周 → 春秋 → 战国 → 秦 → 汉 → 三国 → 晋 → 南北朝\n\n记忆口诀：夏商周秦汉，三国两晋南北朝' },
+      { type: 'note', title: '商鞅变法', content: '时间：公元前356年\n内容：①承认土地私有 ②奖励农耕 ③奖励军功 ④建立县制\n意义：使秦国成为战国后期最强大的国家' },
+      { type: 'note', title: '秦统一六国', content: '时间：公元前221年\n意义：结束了战国以来分裂局面，建立第一个统一的多民族中央集权国家\n措施：统一文字、货币、度量衡' },
+      { type: 'note', title: '汉武帝大一统', content: '政治：推恩令削弱诸侯\n思想：罢黜百家，独尊儒术\n军事：北击匈奴\n经济：盐铁专营' }
+    ],
+    practice: [
+      { q: '商鞅变法发生在哪个国家？', a: '秦国' },
+      { q: '秦朝统一六国的时间是？', a: '公元前221年' },
+      { q: '汉武帝采纳谁的建议"罢黜百家，独尊儒术"？', a: '董仲舒' }
     ]
   }
 ];
 
-let userData = {
-  level: 1, xp: 0, xpToNext: 100,
-  streak: 0, totalTime: 0, points: 0,
-  courses: [], completedCourses: 0
-};
+let userData = { level: 1, xp: 0, xpToNext: 100, streak: 0, totalTime: 0, points: 0, completed: 0 };
 
 function loadData() {
-  const saved = localStorage.getItem('studyData2');
+  const saved = localStorage.getItem('studyData3');
   if (saved) userData = JSON.parse(saved);
   updateUI();
 }
-
-function saveData() {
-  localStorage.setItem('studyData2', JSON.stringify(userData));
-}
+function saveData() { localStorage.setItem('studyData3', JSON.stringify(userData)); }
 
 function updateUI() {
   document.getElementById('levelBadge').textContent = 'Lv.' + userData.level;
@@ -437,51 +458,33 @@ function updateUI() {
   document.getElementById('streakDays').textContent = userData.streak;
   document.getElementById('totalTime').textContent = Math.floor(userData.totalTime / 60);
   document.getElementById('totalPoints').textContent = userData.points;
-  document.getElementById('coursesLearned').textContent = userData.completedCourses;
+  document.getElementById('coursesLearned').textContent = userData.completed;
 }
 
 function addXP(amount) {
-  userData.xp += amount;
-  userData.points += amount;
+  userData.xp += amount; userData.points += amount;
   while (userData.xp >= userData.xpToNext) {
-    userData.xp -= userData.xpToNext;
-    userData.level++;
-    userData.xpToNext = Math.floor(userData.xpToNext * 1.5);
+    userData.xp -= userData.xpToNext; userData.level++; userData.xpToNext = Math.floor(userData.xpToNext * 1.5);
     alert('🎉 升级啦！现在是 Lv.' + userData.level);
   }
-  saveData();
-  updateUI();
+  saveData(); updateUI();
 }
 
 function toggleTask(el) {
   el.classList.toggle('done');
-  if (el.classList.contains('done')) {
-    const reward = parseInt(el.querySelector('.task-reward').textContent.replace(/\D/g, ''));
-    addXP(reward);
-  }
+  if (el.classList.contains('done')) addXP(parseInt(el.querySelector('.task-reward').textContent.replace(/\D/g, '')));
 }
 
 function renderCourses(filter = 'all') {
   const grid = document.getElementById('coursesGrid');
   const filtered = filter === 'all' ? courses : courses.filter(c => c.cat === filter);
-  
   grid.innerHTML = filtered.map(c => `
     <div class="course-card" onclick="openCourse(${c.id})">
       <div class="course-thumb">${c.icon}</div>
       <div class="course-info">
         <div class="course-title">${c.name}</div>
-        <div class="course-meta">
-          <span>⏱️ ${c.duration}</span>
-          <span>📚 ${c.lessons}</span>
-        </div>
-        <div class="course-tags">
-          ${c.tags.map(t => `<span class="course-tag">${t}</span>`).join('')}
-        </div>
-        ${c.progress > 0 ? `
-        <div class="course-progress">
-          <div class="progress-bar"><div class="progress-fill" style="width:${c.progress}%"></div></div>
-          <div class="progress-text">已学习 ${c.progress}%</div>
-        </div>` : ''}
+        <div class="course-meta">📚 内含笔记 + 练习</div>
+        <div class="course-tags">${c.tags.map(t => `<span class="course-tag">${t}</span>`).join('')}</div>
       </div>
     </div>
   `).join('');
@@ -497,51 +500,75 @@ function openCourse(id) {
   const c = courses.find(x => x.id === id);
   if (!c) return;
   
+  let html = '';
+  
+  // 笔记内容
+  c.notes.forEach(note => {
+    if (note.type === 'poem') {
+      html += `<div class="note-section">
+        <h3>📜 ${note.title} · ${note.author}（${note.dynasty}）</h3>
+        <div class="poem-card">
+          <div class="poem-title">【原文】</div>
+          ${note.verses.map(v => `<div class="poem-verse">${v}</div>`).join('')}
+          <div class="poem-trans"><strong>翻译：</strong>${note.trans}</div>
+          <div style="margin-top:12px;padding:10px;background:rgba(255,215,0,0.1);border-radius:8px;font-size:13px;color:#ffd700;">💡 ${note.tip}</div>
+        </div>
+      </div>`;
+    } else if (note.type === 'formula') {
+      html += `<div class="note-section">
+        <h3>📐 ${note.title}</h3>
+        <div class="formula-card">
+          <div class="formula">${note.content.replace(/\n/g, '<br>')}</div>
+          <div class="formula-desc">${note.desc}</div>
+        </div>
+      </div>`;
+    } else if (note.type === 'vocab') {
+      html += `<div class="note-section">
+        <h3>📝 核心词汇</h3>
+        <div class="vocab-list">
+          ${note.words.map(w => `<div class="vocab-item"><span class="vocab-word">${w.w}</span><span class="vocab-meaning">${w.m}</span></div>`).join('')}
+        </div>
+      </div>`;
+    } else if (note.type === 'grammar') {
+      html += `<div class="note-section">
+        <h3>📖 ${note.title}</h3>
+        <div class="note-content">${note.content}</div>
+      </div>`;
+    } else if (note.type === 'note') {
+      html += `<div class="note-section">
+        <h3>📚 ${note.title}</h3>
+        <div class="note-content" style="white-space:pre-line;">${note.content}</div>
+      </div>`;
+    }
+  });
+  
+  // 练习题
+  if (c.practice && c.practice.length > 0) {
+    html += `<div class="practice-section"><div class="practice-title">🎯 课后练习（点击查看答案）</div>`;
+    c.practice.forEach(p => {
+      html += `<div class="practice-q"><strong>问：</strong>${p.q}<div class="show-answer">点击显示答案</div><div class="practice-a">✅ 答案：${p.a}</div></div>`;
+    });
+    html += `</div>`;
+  }
+  
+  html += `<button class="finish-btn" onclick="finishCourse(${c.id})">✅ 学完了，加入已完成</button>`;
+  
   document.getElementById('modalTitle').innerHTML = `${c.icon} ${c.name}`;
-  document.getElementById('modalBody').innerHTML = `
-    <p style="color:#aaa;margin-bottom:15px;line-height:1.6;">${c.desc}</p>
-    
-    <div style="margin-bottom:15px;">
-      <h4 style="margin-bottom:10px;">📖 课程章节</h4>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        ${c.chapters.map(ch => `<span style="padding:5px 12px;background:rgba(255,255,255,0.1);border-radius:15px;font-size:12px;">${ch}</span>`).join('')}
-      </div>
-    </div>
-    
-    <div class="resource-list">
-      <h4 style="margin-bottom:10px;">🔗 学习资源</h4>
-      ${c.resources.map(r => `
-        <a href="${r.url}" target="_blank" class="resource-item">
-          <span class="resource-icon">🔗</span>
-          <div class="resource-info">
-            <div class="resource-name">${r.name}</div>
-            <div class="resource-desc">${r.desc}</div>
-          </div>
-        </a>
-      `).join('')}
-    </div>
-    
-    <button class="start-btn" onclick="startCourse(${c.id})">🚀 开始学习</button>
-  `;
+  document.getElementById('modalBody').innerHTML = html;
   document.getElementById('courseModal').classList.add('show');
 }
 
-function startCourse(id) {
-  addXP(30);
-  userData.totalTime += 30;
-  userData.courses.push(id);
+function finishCourse(id) {
+  addXP(50);
+  userData.completed++;
+  userData.totalTime += 20;
   saveData();
   closeModal();
-  alert('🎉 学习完成！+30 XP，继续加油！');
+  alert('🎉 课程完成！+50 XP');
 }
 
-function closeModal() {
-  document.getElementById('courseModal').classList.remove('show');
-}
-
-document.getElementById('courseModal').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
-});
+function closeModal() { document.getElementById('courseModal').classList.remove('show'); }
+document.getElementById('courseModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
 
 loadData();
 renderCourses();
