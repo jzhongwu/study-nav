@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 少年学习星球 | 南通初中生</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh; 
+      font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      color: #fff;
+    }
+    
+    /* Header */
+    .header {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '🌟';
+      position: absolute;
+      font-size: 100px;
+      opacity: 0.1;
+      top: -20px;
+      left: 10%;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .header h1 { font-size: 28px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+    .header .subtitle { font-size: 14px; opacity: 0.9; margin-top: 5px; }
+    
+    .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+    
+    /* Stats Dashboard */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-num { font-size: 28px; font-weight: 700; color: #ffd700; }
+    .stat-label { font-size: 12px; opacity: 0.8; margin-top: 5px; }
+    
+    /* Level & XP */
+    .level-section {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .level-badge {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      box-shadow: 0 5px 20px rgba(255,215,0,0.4);
+    }
+    .xp-bar { flex: 1; }
+    .xp-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+    .xp-track { height: 12px; background: rgba(0,0,0,0.3); border-radius: 6px; overflow: hidden; }
+    .xp-fill { 
+      height: 100%; 
+      background: linear-gradient(90deg, #ffd700, #ff8c00);
+      border-radius: 6px;
+      transition: width 0.5s;
+    }
+    
+    /* 每日任务 */
+    .tasks-section {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+    .section-title { font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+    .task-item {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .task-item:hover { background: rgba(255,255,255,0.1); }
+    .task-item.done { opacity: 0.5; }
+    .task-check {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #667eea;
+      border-radius: 50%;
+      margin-right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .task-item.done .task-check { background: #667eea; }
+    .task-info { flex: 1; }
+    .task-name { font-size: 15px; }
+    .task-reward { font-size: 12px; color: #ffd700; }
+    
+    /* 科目网格 */
+    .subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+    
+    .subject-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .subject-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+    .subject-card:hover { 
+      transform: translateY(-5px); 
+      box-shadow: 0 10px 30px rgba(102,126,234,0.3);
+    }
+    .subject-card.locked { opacity: 0.5; pointer-events: none; }
+    .subject-icon { font-size: 40px; margin-bottom: 10px; }
+    .subject-name { font-size: 16px; font-weight: 600; }
+    .subject-progress { 
+      font-size: 12px; 
+      color: #ffd700; 
+      margin-top: 8px;
+    }
+    
+    /* 快捷工具 */
+    .tools-section {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 25px;
+    }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+    .tool-item {
+      background: rgba(255,255,255,0.08);
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .tool-item:hover { background: rgba(255,255,255,0.15); }
+    .tool-icon { font-size: 28px; margin-bottom: 8px; }
+    .tool-name { font-size: 13px; }
+    
+    /* 激励机制 */
+    .achievements {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+    .achievement {
+      padding: 8px 15px;
+      background: rgba(255,215,0,0.2);
+      border-radius: 20px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .achievement.locked { opacity: 0.3; }
+    
+    /* 底部导航 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(20px);
+      display: flex;
+      justify-content: space-around;
+      padding: 15px;
+      z-index: 100;
+    }
+    .nav-item {
+      text-align: center;
+      color: #888;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .nav-item.active { color: #667eea; }
+    .nav-icon { font-size: 24px; margin-bottom: 5px; }
+    
+    /* 弹窗 */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.show { display: flex; }
+    .modal-content {
+      background: #1a1a2e;
+      border-radius: 20px;
+      padding: 25px;
+      max-width: 400px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .modal-title { font-size: 20px; margin-bottom: 15px; }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    
+    /* 题库 */
+    .quiz-option {
+      padding: 12px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .quiz-option:hover { background: rgba(102,126,234,0.3); }
+    .quiz-option.correct { background: rgba(0,255,0,0.3); }
+    .quiz-option.wrong { background: rgba(255,0,0,0.3); }
+    
+    @media (max-width: 600px) {
+      .subjects-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .subject-card { padding: 15px 10px; }
+      .subject-icon { font-size: 30px; }
+      .subject-name { font-size: 13px; }
+      .bottom-nav { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🚀 少年学习星球</h1>
+  <div class="subtitle">南通 · 初中自学平台</div>
+</div>
+
+<div class="container">
+
+  <!-- 等级与经验 -->
+  <div class="level-section">
+    <div class="level-badge" id="levelBadge">Lv.1</div>
+    <div class="xp-bar">
+      <div class="xp-label">
+        <span>经验值</span>
+        <span id="xpText">0 / 100</span>
+      </div>
+      <div class="xp-track">
+        <div class="xp-fill" id="xpFill" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 统计数据 -->
+  <div class="dashboard">
+    <div class="stat-card">
+      <div class="stat-num" id="streakDays">0</div>
+      <div class="stat-label">连续学习天数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="totalTime">0</div>
+      <div class="stat-label">累计学习(小时)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="totalPoints">0</div>
+      <div class="stat-label">积分</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="subjectsLearned">0</div>
+      <div class="stat-label">已学科目</div>
+    </div>
+  </div>
+
+  <!-- 今日任务 -->
+  <div class="tasks-section">
+    <div class="section-title">📋 今日任务</div>
+    <div id="taskList">
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-info">
+          <div class="task-name">学习语文 30 分钟</div>
+          <div class="task-reward">+20 XP</div>
+        </div>
+      </div>
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-info">
+          <div class="task-name">完成数学练习 5 题</div>
+          <div class="task-reward">+15 XP</div>
+        </div>
+      </div>
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-info">
+          <div class="task-name">英语单词 10 个</div>
+          <div class="task-reward">+10 XP</div>
+        </div>
+      </div>
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-info">
+          <div class="task-name">每日一题挑战</div>
+          <div class="task-reward">+25 XP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 科目中心 -->
+  <div class="section-title">📚 科目中心</div>
+  <div class="subjects-grid">
+    <div class="subject-card" onclick="openSubject('chinese')">
+      <div class="subject-icon">📖</div>
+      <div class="subject-name">语文</div>
+      <div class="subject-progress">0% 完成</div>
+    </div>
+    <div class="subject-card" onclick="openSubject('math')">
+      <div class="subject-icon">🔢</div>
+      <div class="subject-name">数学</div>
+      <div class="subject-progress">0% 完成</div>
+    </div>
+    <div class="subject-card" onclick="openSubject('english')">
+      <div class="subject-icon">🔤</div>
+      <div class="subject-name">英语</div>
+      <div class="subject-progress">0% 完成</div>
+    </div>
+    <div class="subject-card" onclick="openSubject('history')">
+      <div class="subject-icon">🏛️</div>
+      <div class="subject-name">历史</div>
+      <div class="subject-progress">0% 完成</div>
+    </div>
+    <div class="subject-card" onclick="openSubject('geography')">
+      <div class="subject-icon">🌍</div>
+      <div class="subject-name">地理</div>
+      <div class="subject-progress">0% 完成</div>
+    </div>
+    <div class="subject-card" onclick="openSubject('biology')">
+      <div class="subject-icon">🧬</div>
+      <div class="subject-name">生物</div>
+      <div class="subject-progress">0% 完成</div>
+    </div>
+    <div class="subject-card" onclick="openSubject('physics')">
+      <div class="subject-icon">⚡</div>
+      <div class="subject-name">物理</div>
+      <div class="subject-progress">八年级开放</div>
+    </div>
+    <div class="subject-card locked" onclick="openSubject('chemistry')">
+      <div class="subject-icon">🧪</div>
+      <div class="subject-name">化学</div>
+      <div class="subject-progress">九年级开放</div>
+    </div>
+    <div class="subject-card" onclick="openSubject('sports')">
+      <div class="subject-icon">🏃</div>
+      <div class="subject-name">体育</div>
+      <div class="subject-progress">体测训练</div>
+    </div>
+  </div>
+
+  <!-- 成就徽章 -->
+  <div class="achievements">
+    <div class="achievement">🌱 首次学习</div>
+    <div class="achievement">📚 学习 3 天</div>
+    <div class="achievement locked">⭐ 连续 7 天</div>
+    <div class="achievement locked">🏆 满分作业</div>
+  </div>
+
+  <!-- 快捷工具 -->
+  <div class="tools-section">
+    <div class="section-title">🛠️ 实用工具</div>
+    <div class="tools-grid">
+      <div class="tool-item" onclick="openTool('calculator')">
+        <div class="tool-icon">🧮</div>
+        <div class="tool-name">数学计算器</div>
+      </div>
+      <div class="tool-item" onclick="openTool('timer')">
+        <div class="tool-icon">⏱️</div>
+        <div class="tool-name">番茄钟</div>
+      </div>
+      <div class="tool-item" onclick="openTool('notes')">
+        <div class="tool-icon">📝</div>
+        <div class="tool-name">错题本</div>
+      </div>
+      <div class="tool-item" onclick="openTool('quiz')">
+        <div class="tool-icon">❓</div>
+        <div class="tool-name">每日一题</div>
+      </div>
+      <div class="tool-item" onclick="openTool('dict')">
+        <div class="tool-icon">📖</div>
+        <div class="tool-name">英语词典</div>
+      </div>
+      <div class="tool-item" onclick="openTool('calendar')">
+        <div class="tool-icon">📅</div>
+        <div class="tool-name">学习日历</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 底部导航 -->
+<div class="bottom-nav">
+  <div class="nav-item active">
+    <div class="nav-icon">🏠</div>
+    <div>首页</div>
+  </div>
+  <div class="nav-item" onclick="openTool('quiz')">
+    <div class="nav-icon">❓</div>
+    <div>答题</div>
+  </div>
+  <div class="nav-item" onclick="openTool('notes')">
+    <div class="nav-icon">📝</div>
+    <div>错题本</div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon">👤</div>
+    <div>我的</div>
+  </div>
+</div>
+
+<!-- 弹窗 -->
+<div class="modal" id="subjectModal">
+  <div class="modal-content">
+    <div class="modal-title" id="modalTitle">科目详情</div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// 学习数据
+let userData = {
+  level: 1,
+  xp: 0,
+  xpToNext: 100,
+  streak: 0,
+  totalTime: 0,
+  points: 0,
+  subjects: {
+    chinese: { progress: 0, time: 0, exercises: 0 },
+    math: { progress: 0, time: 0, exercises: 0 },
+    english: { progress: 0, time: 0, exercises: 0 },
+    history: { progress: 0, time: 0, exercises: 0 },
+    geography: { progress: 0, time: 0, exercises: 0 },
+    biology: { progress: 0, time: 0, exercises: 0 },
+    physics: { progress: 0, time: 0, exercises: 0 },
+    sports: { progress: 0, time: 0, exercises: 0 }
+  }
+};
+
+// 加载数据
+function loadData() {
+  const saved = localStorage.getItem('studyData');
+  if (saved) {
+    userData = JSON.parse(saved);
+    updateUI();
+  }
+}
+
+// 保存数据
+function saveData() {
+  localStorage.setItem('studyData', JSON.stringify(userData));
+}
+
+// 更新界面
+function updateUI() {
+  document.getElementById('levelBadge').textContent = 'Lv.' + userData.level;
+  document.getElementById('xpText').textContent = userData.xp + ' / ' + userData.xpToNext;
+  document.getElementById('xpFill').style.width = (userData.xp / userData.xpToNext * 100) + '%';
+  document.getElementById('streakDays').textContent = userData.streak;
+  document.getElementById('totalTime').textContent = Math.floor(userData.totalTime / 60);
+  document.getElementById('totalPoints').textContent = userData.points;
+  
+  let learned = 0;
+  for (let key in userData.subjects) {
+    if (userData.subjects[key].progress > 0) learned++;
+  }
+  document.getElementById('subjectsLearned').textContent = learned;
+}
+
+// 添加经验
+function addXP(amount) {
+  userData.xp += amount;
+  userData.points += amount;
+  
+  // 升级
+  while (userData.xp >= userData.xpToNext) {
+    userData.xp -= userData.xpToNext;
+    userData.level++;
+    userData.xpToNext = Math.floor(userData.xpToNext * 1.5);
+    alert('🎉 升级啦！现在你是 Lv.' + userData.level + ' 了！');
+  }
+  
+  saveData();
+  updateUI();
+}
+
+// 完成任务
+function toggleTask(el) {
+  el.classList.toggle('done');
+  if (el.classList.contains('done')) {
+    const reward = parseInt(el.querySelector('.task-reward').textContent.replace(/\D/g, ''));
+    addXP(reward);
+  }
+}
+
+// 打开科目
+function openSubject(subject) {
+  const subjects = {
+    chinese: { name: '语文', icon: '📖', content: '古诗词 | 文言文 | 现代文 | 作文' },
+    math: { name: '数学', icon: '🔢', content: '有理数 | 整式 | 方程 | 几何' },
+    english: { name: '英语', icon: '🔤', content: '词汇 | 语法 | 阅读 | 听力' },
+    history: { name: '历史', icon: '🏛️', content: '中国古代史 | 世界史' },
+    geography: { name: '地理', icon: '🌍', content: '地球 | 地图 | 中国地理' },
+    biology: { name: '生物', icon: '🧬', content: '细胞 | 植物 | 人体' },
+    physics: { name: '物理', icon: '⚡', content: '机械运动 | 声光 | 力学' },
+    sports: { name: '体育', icon: '🏃', content: '体测项目 | 训练计划' }
+  };
+  
+  const s = subjects[subject];
+  document.getElementById('modalTitle').innerHTML = s.icon + ' ' + s.name;
+  document.getElementById('modalBody').innerHTML = `
+    <div style="margin-bottom: 20px;">
+      <h3 style="margin-bottom: 10px;">📚 学习内容</h3>
+      <p style="color: #aaa; line-height: 1.8;">${s.content}</p>
+    </div>
+    <div style="margin-bottom: 20px;">
+      <h3 style="margin-bottom: 10px;">🎯 今日目标</h3>
+      <p style="color: #aaa;">完成 3 个章节学习 + 5 道练习题</p>
+    </div>
+    <button onclick="startLearning('${subject}')" style="
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+    ">🚀 开始学习</button>
+  `;
+  document.getElementById('subjectModal').classList.add('show');
+}
+
+// 开始学习
+function startLearning(subject) {
+  userData.subjects[subject].time += 30;
+  userData.totalTime += 30;
+  addXP(15);
+  alert('学习完成！+15 XP');
+  document.getElementById('subjectModal').classList.remove('show');
+  updateUI();
+}
+
+// 打开工具
+function openTool(tool) {
+  const tools = {
+    calculator: { name: '🧮 数学计算器', content: '<div style="text-align:center;padding:20px;"><p>功能开发中...</p></div>' },
+    timer: { name: '⏱️ 番茄钟', content: '<div style="text-align:center;padding:20px;"><p>点击开始专注！</p><button onclick="startTimer()" style="background:#667eea;color:white;border:none;padding:10px 30px;border-radius:20px;margin-top:10px;cursor:pointer;">开始25分钟专注</button></div>' },
+    notes: { name: '📝 错题本', content: '<div style="padding:20px;"><h3>我的错题本</h3><p style="color:#888;margin-top:10px;">点击右上角添加错题</p></div>' },
+    quiz: { name: '❓ 每日一题', content: '<div style="padding:20px;"><h3>数学：下列哪个是偶数？</h3><div class="quiz-option" onclick="checkAnswer(this)">A. 123</div><div class="quiz-option" onclick="checkAnswer(this)">B. 456 ✓</div><div class="quiz-option" onclick="checkAnswer(this)">C. 789</div><div class="quiz-option" onclick="checkAnswer(this)">D. 101</div></div>' },
+    dict: { name: '📖 英语词典', content: '<div style="padding:20px;"><input type="text" placeholder="输入英语单词..." style="width:100%;padding:10px;border-radius:10px;border:1px solid #333;background:#222;color:white;margin-bottom:10px;"><button style="background:#667eea;color:white;border:none;padding:10px 20px;border-radius:10px;cursor:pointer;">查询</button></div>' },
+    calendar: { name: '📅 学习日历', content: '<div style="padding:20px;text-align:center;"><p>本月学习天数：5/30</p><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;justify-content:center;"><div style="width:30px;height:30px;background:#667eea;border-radius:5px;"></div><div style="width:30px;height:30px;background:#667eea;border-radius:5px;"></div><div style="width:30px;height:30px;background:#333;border-radius:5px;"></div></div></div>' }
+  };
+  
+  const t = tools[tool];
+  document.getElementById('modalTitle').textContent = t.name;
+  document.getElementById('modalBody').innerHTML = t.content;
+  document.getElementById('subjectModal').classList.add('show');
+}
+
+// 检查答案
+function checkAnswer(el) {
+  document.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.classList.remove('correct', 'wrong');
+  });
+  if (el.textContent.includes('✓')) {
+    el.classList.add('correct');
+    addXP(25);
+    alert('🎉 回答正确！+25 XP');
+  } else {
+    el.classList.add('wrong');
+    alert('再想想哦～');
+  }
+}
+
+// 番茄钟
+let timerInterval;
+function startTimer() {
+  let time = 25 * 60;
+  alert('开始专注！25分钟后见～');
+  closeModal();
+}
+
+// 关闭弹窗
+function closeModal() {
+  document.getElementById('subjectModal').classList.remove('show');
+}
+
+document.getElementById('subjectModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// 初始化
+loadData();
+</script>
+
+</body>
+</html>
